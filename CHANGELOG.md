@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.30 - 2026-12-15
+
+- Release engineering only, no integration behaviour change: relax the pymodbus
+  requirement to `pymodbus>=3.13.1` so the manifest passes Hassfest, and point
+  the manifest documentation, issue tracker and security policy at the
+  Pylontech-Research repository (the repository moved out of the pylontech-sw
+  namespace).
+
 ## 0.6.29 - 2026-10-30
 
 - Expose the grid import power limit (PCS 40937) and the grid export power

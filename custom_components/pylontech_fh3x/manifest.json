@@ -4,11 +4,11 @@
   "codeowners": ["@zhiliangxiaoying"],
   "config_flow": true,
   "dependencies": ["network"],
-  "documentation": "https://github.com/pylontech-sw/HA-pylontech-force-H3X",
+  "documentation": "https://github.com/Pylontech-Research/HA-pylontech-force-H3X",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "https://github.com/pylontech-sw/HA-pylontech-force-H3X/issues",
+  "issue_tracker": "https://github.com/Pylontech-Research/HA-pylontech-force-H3X/issues",
   "loggers": ["pymodbus"],
-  "requirements": ["pymodbus==3.13.1"],
-  "version": "0.6.29"
+  "requirements": ["pymodbus>=3.13.1"],
+  "version": "0.6.30"
 }
