@@ -22,6 +22,7 @@ private addresses, or unredacted serial numbers.
 - [ ] The oldest declared Home Assistant version is tested.
 - [ ] The resulting minimum version is recorded in `hacs.json` and README.
 - [ ] The required `pymodbus` version installs on every supported Home Assistant Python runtime.
+- [ ] `requirements` in `manifest.json` use a minimum version (`>=`) for packages Home Assistant already depends on; Hassfest rejects an exact pin of such a package.
 
 Record:
 
