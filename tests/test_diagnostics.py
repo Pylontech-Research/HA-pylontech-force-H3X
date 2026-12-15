@@ -27,6 +27,12 @@ def _load_diagnostics():
     const = types.ModuleType(f"{PACKAGE_NAME}.const")
     const.BMS_DEVICE_ID = 1
     const.PCS_DEVICE_ID = 2
+    const.CONF_ENTITY_PROFILE = "entity_profile"
+    const.CONF_CONTROL_PROFILE = "control_profile"
+    const.CONF_DETAILED_BMS = "detailed_bms"
+    const.DEFAULT_ENTITY_PROFILE = "compact"
+    const.DEFAULT_CONTROL_PROFILE = "basic"
+    const.DEFAULT_DETAILED_BMS = False
     sys.modules[const.__name__] = const
 
     spec = importlib.util.spec_from_file_location(
@@ -83,6 +89,7 @@ class _RuntimeData:
 
 class _Entry:
     data: ClassVar[dict[str, object]] = {"host": "192.0.2.10", "port": 502}
+    options: ClassVar[dict[str, object]] = {}
     runtime_data = _RuntimeData()
 
 

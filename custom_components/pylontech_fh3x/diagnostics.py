@@ -9,7 +9,16 @@ from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 
 from . import FH3XConfigEntry
-from .const import BMS_DEVICE_ID, PCS_DEVICE_ID
+from .const import (
+    BMS_DEVICE_ID,
+    CONF_CONTROL_PROFILE,
+    CONF_DETAILED_BMS,
+    CONF_ENTITY_PROFILE,
+    DEFAULT_CONTROL_PROFILE,
+    DEFAULT_DETAILED_BMS,
+    DEFAULT_ENTITY_PROFILE,
+    PCS_DEVICE_ID,
+)
 
 TO_REDACT = {
     CONF_HOST,
@@ -40,6 +49,15 @@ async def async_get_config_entry_diagnostics(
             "transport": "Modbus TCP",
             "pcs_device_id": PCS_DEVICE_ID,
             "bms_device_id": BMS_DEVICE_ID,
+        },
+        "profiles": {
+            "entity_profile": entry.options.get(
+                CONF_ENTITY_PROFILE, DEFAULT_ENTITY_PROFILE
+            ),
+            "control_profile": entry.options.get(
+                CONF_CONTROL_PROFILE, DEFAULT_CONTROL_PROFILE
+            ),
+            "detailed_bms": entry.options.get(CONF_DETAILED_BMS, DEFAULT_DETAILED_BMS),
         },
         "values": async_redact_data(dict(snapshot.values), TO_REDACT),
         "coordinator_last_update_success": (
