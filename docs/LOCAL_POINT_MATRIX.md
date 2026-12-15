@@ -14,6 +14,7 @@ OTA features are intentionally excluded.
 | PCS grid substate | 2 | 30160 | Implemented | Grid-connected state; unknown enum values remain unavailable |
 | PCS extended monitor | 2 | 30600–30669 | Optional, implemented | Backup/EPS phases, parallel-system totals, meter and flow energy; 30649 provides capacity only when multiple PCS units are reported |
 | Active power control | 2 | 40400–40402 | Implemented | Mode readback and export-limit control |
+| PCS site power limit | 2 | 40937–40938 | Implemented, read-only | Grid import power limit (32-bit, W); read as an optional block |
 | Internal heat-pump control | 2 | 40848 | Implemented | Advanced Controls switch |
 | EMS and four periods | 2 | 40901–40931 | Implemented | EMS/EPS and period enable switches are daily Controls; full period details are Advanced Configuration |
 | Peak shaving | 2 | 40973–40975 | Implemented | Advanced Controls switch plus Advanced Configuration limits |
