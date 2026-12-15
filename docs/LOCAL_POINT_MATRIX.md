@@ -90,3 +90,19 @@ protocols:
 Automated tests pin every implemented block's inclusive end address and every
 implemented BMS section 3.6.1 offset. This prevents a future offset from being
 mistaken for an absolute address again.
+
+## Read-only site power limit validation
+
+Registers 40937–40938 and 40401 are read-only points: the integration reads
+them, and the number platform refuses to write them.
+
+The values below were read through the integration after version 0.6.29 was
+installed on the test systems:
+
+| System | Grid import power limit | Grid export power limit |
+|---|---:|---:|
+| Force H3X 5K | 1000 W | -1000 W |
+| Force H3X 8K (PCS V0.34) | 3000 W | -1000 W |
+
+The export limit is a signed value. The device reports it as a negative number
+in the export direction, which is why the number entity range is negative.
