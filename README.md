@@ -175,6 +175,8 @@ If the problem continues, download the integration diagnostics and report the is
 
 The minimum Home Assistant version will be added to `hacs.json` only after the compatibility matrix has been completed; an untested minimum version is not declared.
 
+`manifest.json` requires `pymodbus>=3.13.1`. Home Assistant already depends on `pymodbus`, and Hassfest rejects an exact pin of a package Home Assistant depends on, so the requirement stays a minimum version.
+
 ## Privacy and support
 
 Use the structured GitHub issue templates and attach the integration's diagnostics download where useful. Check the file before uploading it. Do not publish passwords, tokens, device serial numbers, public IP addresses, Home Assistant backups, or private packet captures. Security problems must follow [`SECURITY.md`](SECURITY.md).
