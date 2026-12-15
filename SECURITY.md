@@ -9,7 +9,7 @@ version.
 ## Reporting a vulnerability
 
 Do not open a public issue for a suspected vulnerability. Use
-[GitHub private vulnerability reporting](https://github.com/pylontech-sw/HA-pylontech-force-H3X/security/advisories/new)
+[GitHub private vulnerability reporting](https://github.com/Pylontech-Research/HA-pylontech-force-H3X/security/advisories/new)
 and include:
 
 - the integration and Home Assistant versions;

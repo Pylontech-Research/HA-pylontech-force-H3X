@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMPONENTS = ROOT / "custom_components"
 DOMAIN = "pylontech_fh3x"
 INTEGRATION = COMPONENTS / DOMAIN
-REPOSITORY_URL = "https://github.com/pylontech-sw/HA-pylontech-force-H3X"
+REPOSITORY_URL = "https://github.com/Pylontech-Research/HA-pylontech-force-H3X"
 SEMANTIC_VERSION = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 FORBIDDEN_TRACKED_PATTERNS = (
     re.compile(r"(^|/)__pycache__(/|$)"),
