@@ -89,6 +89,62 @@ class TestProductMapping(unittest.TestCase):
         self.assertNotIn("max_reactive_power", values)
         self.assertNotIn("third_party_pv_generation_energy", values)
 
+    def test_does_not_overwrite_an_existing_product_key(self) -> None:
+        identity = PROTOCOL.FH3XIdentity("Pylontech", "Force H3X", "FH3X-1", "V1")
+        values = PRODUCT.normalize_product_values(
+            {"rated_power": 5000, "pcs_max_output_power": 12000},
+            identity,
+        )
+
+        self.assertEqual(values["rated_power"], 5000)
+
+    def test_ignores_non_finite_and_boolean_sources(self) -> None:
+        identity = PROTOCOL.FH3XIdentity("Pylontech", "Force H3X", "FH3X-1", "V1")
+        values = PRODUCT.normalize_product_values(
+            {"ac_total_power": float("inf"), "pv_total_power": True},
+            identity,
+        )
+
+        self.assertNotIn("inverter_power", values)
+        self.assertNotIn("pv_power", values)
+
+    def test_discharge_power_uses_the_current_magnitude(self) -> None:
+        identity = PROTOCOL.FH3XIdentity("Pylontech", "Force H3X", "FH3X-1", "V1")
+        values = PRODUCT.normalize_product_values(
+            {"bms_min_discharge_voltage": 96.0, "bms_max_discharge_current": -60.0},
+            identity,
+        )
+
+        self.assertEqual(values["max_discharge_power"], 5.76)
+
+    def test_third_party_pv_power_requires_all_three_phases(self) -> None:
+        identity = PROTOCOL.FH3XIdentity("Pylontech", "Force H3X", "FH3X-1", "V1")
+        values = PRODUCT.normalize_product_values(
+            {"acc_power_r": 1200, "acc_power_s": -200},
+            identity,
+        )
+
+        self.assertNotIn("third_party_pv_power", values)
+
+    def test_bms_protection_status_counts_as_a_fault(self) -> None:
+        identity = PROTOCOL.FH3XIdentity("Pylontech", "Force H3X", "FH3X-1", "V1")
+        values = PRODUCT.normalize_product_values(
+            {"bms_protection_status": 1},
+            identity,
+        )
+
+        self.assertEqual(values["device_fault_status"], "fault")
+
+    def test_alarm_code_defaults_to_zero_without_any_code(self) -> None:
+        identity = PROTOCOL.FH3XIdentity("Pylontech", "Force H3X", "FH3X-1", "V1")
+        values = PRODUCT.normalize_product_values(
+            {"fault_bits": 0, "warning_bits": 0},
+            identity,
+        )
+
+        self.assertEqual(values["device_fault_status"], "normal")
+        self.assertEqual(values["current_alarm_code"], "0")
+
 
 if __name__ == "__main__":
     unittest.main()
