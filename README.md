@@ -168,7 +168,12 @@ If the problem continues, download the integration diagnostics and report the is
 
 ## Compatibility
 
-The integration has been loaded on Home Assistant OS/Green with Home Assistant `2026.7.4`. The minimum Home Assistant version will be added to `hacs.json` only after the compatibility matrix has been completed; an untested minimum version is not declared.
+| Home Assistant | Installation | System | Verified |
+|---|---|---|---|
+| 2026.7.4 | Home Assistant OS / Green | Force H3X 5K | Local read path, energy counters, read-only power limits |
+| 2026.7.4 | Home Assistant OS / Green | Force H3X 8K (PCS V0.34) | Local read path, energy counters, read-only power limits |
+
+The minimum Home Assistant version will be added to `hacs.json` only after the compatibility matrix has been completed; an untested minimum version is not declared.
 
 ## Privacy and support
 
