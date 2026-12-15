@@ -91,3 +91,11 @@ Known limitations:
 - [ ] The release is neither a draft nor a pre-release.
 - [ ] The released version is installed once more through HACS.
 - [ ] The HACS default-catalog pull request is submitted from an editable personal-account fork.
+
+## HACS default catalog submission
+
+- [ ] A full, non-draft GitHub Release exists and was created after HACS Action and Hassfest passed.
+- [ ] The submitter is the repository owner or a major contributor: at least one third of the top contributor's commit count.
+- [ ] The pull request is opened from a personal-account fork with "Allow edits from maintainers" enabled; an organization account cannot submit it.
+- [ ] The repository is inserted alphabetically into `integration` in `hacs/default`.
+- [ ] The pull request body keeps every prompt of the default pull request template.
