@@ -108,5 +108,43 @@ class TestDiagnosticsPrivacy(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["protocol"]["bms_device_id"], 1)
 
 
+class _ConfiguredEntry(_Entry):
+    options: ClassVar[dict[str, object]] = {
+        "entity_profile": "engineering",
+        "control_profile": "advanced",
+        "detailed_bms": True,
+    }
+
+
+class TestDiagnosticsProfiles(unittest.IsolatedAsyncioTestCase):
+    async def test_default_profiles_are_reported(self) -> None:
+        result = await DIAGNOSTICS.async_get_config_entry_diagnostics(
+            object(), _Entry()
+        )
+
+        self.assertEqual(
+            result["profiles"],
+            {
+                "entity_profile": "compact",
+                "control_profile": "basic",
+                "detailed_bms": False,
+            },
+        )
+
+    async def test_configured_profiles_are_reported(self) -> None:
+        result = await DIAGNOSTICS.async_get_config_entry_diagnostics(
+            object(), _ConfiguredEntry()
+        )
+
+        self.assertEqual(
+            result["profiles"],
+            {
+                "entity_profile": "engineering",
+                "control_profile": "advanced",
+                "detailed_bms": True,
+            },
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
