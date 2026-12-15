@@ -181,6 +181,10 @@ The minimum Home Assistant version will be added to `hacs.json` only after the c
 
 Use the structured GitHub issue templates and attach the integration's diagnostics download where useful. Check the file before uploading it. Do not publish passwords, tokens, device serial numbers, public IP addresses, Home Assistant backups, or private packet captures. Security problems must follow [`SECURITY.md`](SECURITY.md).
 
+### Diagnostics contents
+
+Download the diagnostics from the integration entry menu. The download contains the config entry data, the device identity, the protocol device IDs, the current decoded values, the coordinator state, and the communication counters. The host address and the serial numbers are redacted.
+
 ## Protocol sources
 
 The implementation is based on the manufacturer PCS V1.36 and BMS V1.67 protocol specifications. Those documents are not distributed in this public repository. Obtain authorized copies through the manufacturer, and do not attach restricted protocol documents to issues or pull requests.
