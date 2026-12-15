@@ -105,6 +105,18 @@ For live power values:
 - Negative Battery power means the battery is charging.
 - Home load power is calculated from solar, grid and battery power. It may differ slightly from a dedicated load meter.
 
+## Daily and monthly energy
+
+For each energy counter the integration publishes a daily and a monthly entity: battery charge, battery discharge, PV generation, third-party PV generation, inverter generation, inverter consumption, grid import, and grid export.
+
+These values are derived, not read. The integration stores the counter value at the start of the day and at the start of the month and publishes the difference. They reset at local midnight and at the start of a month, and the stored baseline survives a restart.
+
+Inverter consumption has no cumulative register. It is integrated from the inverter AC power while that value is negative.
+
+A single unexpected counter change is not accepted on its own; the next poll has to confirm it. This keeps a one-off read error out of the totals.
+
+Keep using the lifetime kWh entities for the Energy Dashboard.
+
 ## Alarms
 
 The device page provides the following alarm entities:
