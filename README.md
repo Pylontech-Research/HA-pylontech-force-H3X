@@ -27,6 +27,18 @@ Writable controls have not yet been validated on real hardware and are not suppo
 
 The optional heat-pump entity provides a start/stop command only. It does not report or confirm the heat-pump's actual operating state.
 
+### Control profiles
+
+The integration options select how much of the control surface is exposed. The default profile is `basic`.
+
+| Profile | Exposed controls |
+|---|---|
+| `read_only` | EMS mode, the EPS enable switch, and the four period enable switches |
+| `basic` (default) | the daily controls plus the charge/discharge power reference, the charge and EPS SOC limits, and the two grid power limits |
+| `advanced` | everything in `basic` plus the heat-pump and peak-shaving switches, the four period schedules, and the peak-shaving limits |
+
+The grid import power limit and the grid export power limit are read-only points. They report the limit the device is configured with; changing the value from Home Assistant fails with an error instead of sending a Modbus write.
+
 ### Detailed battery diagnostics
 
 Optional module- and cell-level battery readings can be enabled from the integration options. Depending on the installed system and firmware, these may include:
