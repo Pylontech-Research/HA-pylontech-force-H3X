@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.31 - 2026-12-15
+
+- Documentation, tests and diagnostics only: document the read-only site power
+  limit block and its hardware values, the control exposure profiles, the daily
+  and monthly energy entities, the diagnostics contents and the tested systems,
+  and add the Hassfest dependency-pin rule and the HACS default catalog
+  submission steps to the release checklist.
+- Report the effective entity profile, control profile and detailed BMS option
+  in the diagnostics download.
+- Reject exact dependency pins in the repository validator.
+- Cover the period energy tracker, the product mapping edge cases and the
+  diagnostics profiles in the standalone tests.
+- Test Python 3.11 and 3.12 as well, and update the checkout and setup-python
+  actions.
+
 ## 0.6.30 - 2026-12-15
 
 - Release engineering only, no integration behaviour change: relax the pymodbus
