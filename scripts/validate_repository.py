@@ -73,6 +73,27 @@ def _png_dimensions(relative_path: str) -> tuple[int, int] | None:
     return struct.unpack(">II", header[16:24])
 
 
+def _dependency_pin_errors(requirements: Any) -> list[str]:
+    """Return errors for manifest requirements that exact-pin a package.
+
+    Home Assistant already depends on several of the packages an integration
+    declares, and Hassfest rejects an exact pin of such a package.
+    """
+    if not isinstance(requirements, list) or not requirements:
+        return ["manifest.json requirements must be a non-empty list"]
+    errors: list[str] = []
+    for requirement in requirements:
+        if not isinstance(requirement, str) or not requirement.strip():
+            errors.append("manifest.json requirements must be non-empty strings")
+        elif "==" in requirement:
+            errors.append(
+                f"manifest.json requirement {requirement!r} must use a minimum "
+                "version; Hassfest rejects an exact pin of a package Home "
+                "Assistant depends on"
+            )
+    return errors
+
+
 def validate() -> list[str]:
     """Return all repository validation errors."""
     errors: list[str] = []
@@ -109,6 +130,7 @@ def validate() -> list[str]:
     missing = sorted(required_manifest_keys - manifest.keys())
     if missing:
         errors.append(f"manifest.json is missing keys: {', '.join(missing)}")
+    errors.extend(_dependency_pin_errors(manifest.get("requirements")))
     if manifest.get("domain") != DOMAIN:
         errors.append(f"manifest domain must be {DOMAIN}")
     if manifest.get("documentation") != REPOSITORY_URL:
