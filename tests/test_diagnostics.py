@@ -7,44 +7,22 @@ import sys
 import types
 import unittest
 from dataclasses import dataclass
+from datetime import datetime
 from typing import ClassVar
 
+from _ha_stub import REDACTED, install_home_assistant_stubs
 from _helpers import COMPONENT_PATH
 
 PACKAGE_NAME = "fh3x_diagnostics_test_package"
-REDACTED = "**REDACTED**"
-
-
-def _redact(value, keys):
-    if isinstance(value, dict):
-        return {
-            key: REDACTED if key in keys else _redact(child, keys)
-            for key, child in value.items()
-        }
-    if isinstance(value, list):
-        return [_redact(child, keys) for child in value]
-    return value
 
 
 def _load_diagnostics():
+    install_home_assistant_stubs(datetime(2026, 1, 1))
+
     package = types.ModuleType(PACKAGE_NAME)
     package.__path__ = [str(COMPONENT_PATH)]
     package.FH3XConfigEntry = object
     sys.modules[PACKAGE_NAME] = package
-
-    homeassistant = types.ModuleType("homeassistant")
-    components = types.ModuleType("homeassistant.components")
-    diagnostics = types.ModuleType("homeassistant.components.diagnostics")
-    diagnostics.async_redact_data = _redact
-    ha_const = types.ModuleType("homeassistant.const")
-    ha_const.CONF_HOST = "host"
-    ha_core = types.ModuleType("homeassistant.core")
-    ha_core.HomeAssistant = object
-    sys.modules["homeassistant"] = homeassistant
-    sys.modules["homeassistant.components"] = components
-    sys.modules["homeassistant.components.diagnostics"] = diagnostics
-    sys.modules["homeassistant.const"] = ha_const
-    sys.modules["homeassistant.core"] = ha_core
 
     const = types.ModuleType(f"{PACKAGE_NAME}.const")
     const.BMS_DEVICE_ID = 1
